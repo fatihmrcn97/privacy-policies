@@ -2,8 +2,8 @@
 # After editing:  python ppgen.py validate sandcarve   then   python ppgen.py build sandcarve
 
 app:
-  name: "SandCarve"                    # exactly as on the Play Store listing
-  package: "com.WaowGames.sandcarve"              # Android applicationId
+  name: "Sand Carve: Color Sort Puzzle"                    # exactly as on the Play Store listing
+  package: "com.WaowGames.SandCarve"              # Android applicationId
   store_url:                           # optional, https://play.google.com/store/apps/details?id=...
 
 developer:
