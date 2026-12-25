@@ -110,7 +110,10 @@ def validate(cfg: dict, sdks: dict) -> Result:
 
     pkg = _get(cfg, "app.package")
     if pkg and not PACKAGE_RE.match(str(pkg)):
-        r.errors.append(f"app.package '{pkg}' is not a valid Android package name")
+        r.errors.append(f"app.package '{pkg}' is not a valid package name or bundle ID")
+    platform = _get(cfg, "app.platform")
+    if platform and str(platform).lower() not in ("android", "ios"):
+        r.errors.append(f"app.platform '{platform}' must be android or ios")
     email = _get(cfg, "developer.email")
     if email and not EMAIL_RE.match(str(email)):
         r.errors.append(f"developer.email '{email}' is not a valid email address")
@@ -225,8 +228,14 @@ def enrich(cfg: dict, sdks: dict) -> dict:
         eff = _dt.date.fromisoformat(eff)
 
     personalized = bool(_get(cfg, "features.personalized_ads", has_ads)) and has_ads
+    ios = str(_get(cfg, "app.platform", "") or "android").lower() == "ios"
+    if ios and "device_ids" in rows:
+        rows["device_ids"]["desc"] = ("device identifiers such as the advertising identifier (IDFA, only if you allow "
+                                      "tracking) or the vendor identifier (IDFV)")
     ctx = dict(cfg)
     ctx.update(
+        ios=ios,
+        store="the App Store" if ios else "Google Play",
         sdk_list=used,
         ad_sdks=[s for s in used if s["category"] in AD_CATEGORIES],
         has_ads=has_ads,

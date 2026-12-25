@@ -326,6 +326,22 @@ facebook_sdk:
     paths: [Assets/FacebookSDK]
     patterns: ['facebook-core', 'facebook-android-sdk']
 
+apple_iap:
+  name: Apple In-App Purchase
+  company: Apple Inc.
+  category: payments
+  privacy_url: https://www.apple.com/legal/privacy/
+  data_safety_url: null
+  families_listed: unknown
+  collects: [purchase_history]
+  shared: false
+  purposes: [app_functionality]
+  uses_ad_id: false
+  detect:
+    packages: []
+    paths: []
+    patterns: []
+
 google_play_billing:
   name: Google Play Billing (in-app purchases)
   company: Google LLC

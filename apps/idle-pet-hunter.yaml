@@ -1,0 +1,45 @@
+# Privacy policy config for one game. File name = URL path: docs/idle-pet-hunter/
+# After editing:  python ppgen.py validate idle-pet-hunter   then   python ppgen.py build idle-pet-hunter
+
+app:
+  name: "Idle Pet Hunter"                # exactly as on the App Store
+  package: "com.WaowGames.IdlePokHunter"  # iOS bundle ID
+  platform: ios                        # android (default) | ios: App Store wording
+  store_url:                           # fill in once the app is live: https://apps.apple.com/app/id6851863564
+
+developer:
+  name: "Waow Games"               # same developer/company name as in Play Console
+  type: company                        # company | individual
+  email: help@waow.games               # default privacy contact for all games
+  website:                             # optional
+  address:                             # optional postal address (recommended for GDPR)
+  country: TR                          # ISO code; TR adds a KVKK section
+
+policy:
+  effective_date: 2026-12-25          # update whenever the policy content changes
+
+audience:
+  children: false                      # true if under-13s are in your Play "Target audience"
+  age_gate: false                      # true if a neutral age screen disables personalized ads for children
+
+features:
+  personalized_ads: true               # only after consent (UMP) and the iOS tracking question
+  consent_tool: Google UMP
+  in_app_purchases: true
+  accounts: false                      # players can create/sign in to an account
+  account_deletion_in_app: false
+  cloud_save: false
+  user_generated_content: false        # chat, names, levels players publish
+  push_notifications: false
+
+# Data YOUR OWN servers/code collect (not SDKs). Leave [] if none.
+# type: approx_location precise_location name email user_ids purchase_history app_interactions user_content installed_apps crash_logs diagnostics other_performance device_ids
+# purposes: app_functionality analytics developer_communications advertising fraud_prevention personalization account_management
+own_data: []
+
+# Third-party SDKs in the build (run `python ppgen.py sdks` for the list). Include mediation adapters.
+sdks: [admob, apple_iap]
+# available: admob, unity_ads, levelplay, applovin, meta_audience_network, mintegral, pangle, liftoff, inmobi, chartboost, dt_exchange, moloco, firebase_analytics, firebase_crashlytics, gameanalytics, unity_analytics, adjust, appsflyer, facebook_sdk, google_play_billing, play_games
+
+hosting:
+  base_url: https://fatihmrcn97.github.io/privacy-policies   # GitHub Pages root, no trailing slash

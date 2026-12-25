@@ -47,7 +47,7 @@ You do not need to uninstall the game{% if f.accounts %} or delete your account{
 {% if partners %}
   <li>We ask our analytics and advertising partners ({{ partners | map(attribute="name") | join(", ") }}) to delete data linked to your device identifiers, using their deletion tools.</li>
 {% endif %}
-  <li>Game progress stored only on your device is deleted when you uninstall the game or clear its data in Android settings.</li>
+  <li>Game progress stored only on your device is deleted when you uninstall the game{% if ios %} or choose <em>Reset save</em> in its settings{% else %} or clear its data in Android settings{% endif %}.</li>
 </ul>
 
 <h2>What may be kept</h2>
@@ -59,7 +59,7 @@ You do not need to uninstall the game{% if f.accounts %} or delete your account{
   <li>Data we must keep to comply with a legal obligation or resolve a dispute, only for as long as required.</li>
 </ul>
 {% if has_ads %}
-<p>You can also delete or reset your Advertising ID at any time in <em>Settings &gt; Google &gt; Ads</em>. This stops apps from linking future ad data to your previous ID.</p>
+<p>{% if ios %}You can withdraw the tracking permission at any time in <em>Settings &gt; Privacy &amp; Security &gt; Tracking</em>. Ad partners then no longer receive your advertising identifier.{% else %}You can also delete or reset your Advertising ID at any time in <em>Settings &gt; Google &gt; Ads</em>. This stops apps from linking future ad data to your previous ID.{% endif %}</p>
 {% endif %}
 
 <footer>{{ dev }} · <a href="mailto:{{ developer.email }}">{{ developer.email }}</a></footer>

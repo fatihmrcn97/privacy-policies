@@ -13,11 +13,11 @@
 <body>
 <main>
 <h1>Privacy Policy</h1>
-<p class="meta"><strong>{{ game }}</strong> (Android package <code>{{ app.package }}</code>) by {{ dev }}<br>
+<p class="meta"><strong>{{ game }}</strong> ({% if ios %}iOS bundle ID{% else %}Android package{% endif %} <code>{{ app.package }}</code>) by {{ dev }}<br>
 Effective date: {{ effective_date_text }}</p>
 
 <p>This Privacy Policy explains how {{ dev }} ("we", "us", "our") collects, uses and shares information when you play
-<strong>{{ game }}</strong> (the "Game"). It applies to the Game as distributed on Google Play. By installing or using the
+<strong>{{ game }}</strong> (the "Game"). It applies to the Game as distributed on {{ store }}. By installing or using the
 Game you acknowledge this Policy. If you do not agree, please do not use the Game.</p>
 
 <div class="box">
@@ -29,7 +29,7 @@ Game you acknowledge this Policy. If you do not agree, please do not use the Gam
   <li>The Game does not collect or share any personal data.</li>
 {% endif %}
 {% if has_ads %}
-  <li>The Game shows ads. Ad partners use device identifiers such as the Advertising ID{% if personalized_ads %} and may personalize ads where you have consented or where the law allows{% else %} to deliver non-personalized (contextual) ads{% endif %}.</li>
+  <li>The Game shows ads. Ad partners use device identifiers such as the {% if ios %}advertising identifier (IDFA, only if you allow tracking){% else %}Advertising ID{% endif %}{% if personalized_ads %} and may personalize ads where you have consented or where the law allows{% else %} to deliver non-personalized (contextual) ads{% endif %}.</li>
 {% endif %}
   <li>We do not sell your personal information for money{% if has_ads and personalized_ads %}; sharing for targeted advertising is described under <a href="#us">US state privacy rights</a>{% endif %}.</li>
   <li>You can ask us to delete your data at any time: <a href="data-deletion.html">Data deletion request</a> or <a href="mailto:{{ developer.email }}">{{ developer.email }}</a>.</li>
@@ -129,7 +129,7 @@ described under <a href="#ads">Advertising</a> and process it under their own pr
 {% if has_ads %}
 <h2 id="ads">Advertising</h2>
 <p>The Game is free to play and supported by ads served by the partners listed above. To deliver ads, ad partners collect
-your device's Advertising ID (or app set ID), IP address (used to estimate your approximate location such as country
+your device's {% if ios %}advertising identifier (IDFA, only if you allow tracking) or a vendor identifier (IDFV){% else %}Advertising ID (or app set ID){% endif %}, IP address (used to estimate your approximate location such as country
 and city), device model, operating system, language, and how you interact with ads.</p>
 {% if personalized_ads %}
 <p><strong>Personalized ads.</strong> Where required by law (for example in the EEA, the UK and Switzerland) we ask for your
@@ -139,16 +139,23 @@ do not consent, you will still see ads, but they will be non-personalized. You c
 {% else %}
 <p><strong>Non-personalized ads.</strong> We configure our ad partners to show only non-personalized (contextual) ads in the Game.</p>
 {% endif %}
+{% if ios %}
+<p><strong>Tracking permission.</strong> Before ads are requested, iOS asks whether you allow the Game to track you across
+apps and websites. If you decline, ad partners do not receive your advertising identifier; you can play the whole Game either way.</p>
+<p><strong>Opting out.</strong> You can change the permission at any time in <em>Settings &gt; Privacy &amp; Security &gt; Tracking</em>.</p>
+{% else %}
 <p><strong>Opting out.</strong> On Android you can delete or reset your Advertising ID at any time in
 <em>Settings &gt; Google &gt; Ads</em> (or <em>Settings &gt; Privacy &gt; Ads</em>). After you delete it, apps can no longer
 use it to show you personalized ads.</p>
 {% endif %}
+{% endif %}
 
 {% if has_iap %}
 <h2 id="iap">In-app purchases</h2>
-<p>Purchases are processed by Google Play. We never receive your card or bank details. Google shares with us the
-information needed to deliver your item and confirm the purchase (a purchase token, the item, price and time), which we
-keep to restore purchases and for accounting and fraud prevention.</p>
+<p>Purchases are processed by {{ store }}. We never receive your card or bank details. {% if ios %}Apple{% else %}Google{% endif %} shares with us the
+information needed to deliver your item and confirm the purchase (a purchase token, the item, price and time){% if ios %}. The Game keeps this on
+your device to deliver and restore purchases; we see sales reports from Apple that do not identify you.{% else %}, which we
+keep to restore purchases and for accounting and fraud prevention.{% endif %}</p>
 {% endif %}
 
 <h2 id="legal">Legal bases for processing (EEA/UK users)</h2>
@@ -201,7 +208,7 @@ with the subject "Delete my data – {{ game }}". Uninstalling the Game removes 
 collect, to delete and correct it, and to opt out of the "sale" or "sharing" of personal information for cross-context
 behavioral advertising. We do not sell personal information for money.
 {% if has_ads and personalized_ads %}Our use of advertising partners for personalized ads may be considered "sharing" under California law.
-You can opt out by deleting your Advertising ID (see <a href="#ads">Advertising</a>) or by emailing us; we also honor Global Privacy Control signals where they apply.{% endif %}
+You can opt out by {% if ios %}declining tracking in the iOS settings{% else %}deleting your Advertising ID{% endif %} (see <a href="#ads">Advertising</a>) or by emailing us; we also honor Global Privacy Control signals where they apply.{% endif %}
 We will not discriminate against you for exercising these rights.</p>
 
 <h2 id="children">Children's privacy</h2>
@@ -237,7 +244,7 @@ If the changes are significant, we will notify you in the Game.</p>
 {% if developer.address %}{{ developer.address }}<br>{% endif %}
 Email: <a href="mailto:{{ developer.email }}">{{ developer.email }}</a>{% if developer.website %}<br>Website: <a href="{{ developer.website }}">{{ developer.website }}</a>{% endif %}</p>
 
-<footer>{{ game }} · Privacy Policy · Effective {{ effective_date_text }}{% if app.store_url %} · <a href="{{ app.store_url }}">Google Play</a>{% endif %}</footer>
+<footer>{{ game }} · Privacy Policy · Effective {{ effective_date_text }}{% if app.store_url %} · <a href="{{ app.store_url }}">{{ store }}</a>{% endif %}</footer>
 </main>
 </body>
 </html>
